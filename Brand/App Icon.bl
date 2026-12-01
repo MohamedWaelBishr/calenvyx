@@ -1,0 +1,21 @@
+bp:v1
+canvas:
+  backgroundEnabled: false
+---
+bd6544737cf839d6 al(h,x(c),y(c)) p(0,0) s(1024,1024) f[] "App Icon"
+  7ef1b2b55fdfbd40 al(h,x(c),y(c)) p(100,100) s(824,824) f[(50406d54e434b313,linear(0.329,0.0302,0.671,0.9698,stop(#16B488,0),stop(#0B8F6A,0.55),stop(#07694E,1)))] rd(185) shadow(o(0.18),y(10),blur(30),id(cfaf9939da773a64)) "Frame 1"
+    b44c0d64bdfa4c77 al(v) p(152,162) s(520,500) f[(6b58146a136b01f4,#FFFFFF)] rd(84) shadow(#043C2C,o(0.35),y(8),blur(24),id(8aeeacd6d59251e2)) clip "Frame 2"
+      f2758737406687b7 al(h,x(c),y(c),g(150)) p(0,0) s(520,120) f[(19206c796060ac9f,#E4EFEA)] "Frame 3"
+        ca2538a4eee61199 fr p(149,42) s(36,36) f[(91ea06be048439b4,#0B8F6A)] rd(18) "Frame 4"
+        2d589286f1f27dc8 fr p(335,42) s(36,36) f[(2dd36b22b5f95137,#0B8F6A)] rd(18) "Frame 5"
+      dcff22e03824fc83 al(v,g(26),pad(48,60)) p(0,120) s(fill,hug:316) ext(520,) f[] "Frame 6"
+        38eb23777eb3fd72 al(h,g(26)) p(60,48) s(fill,hug:56) ext(400,) f[] "Frame 7"
+          204b6be59fd11183 fr p(0,0) s(180,56) f[(74c749f46c5bd65f,#3B6FE0)] rd(16) "Frame 8"
+          4d4b16df7d72e76f fr p(206,0) s(188,56) f[(6d6063ab48766aec,#E39B0E)] rd(16) "Frame 9"
+        cd89ca6c0a7ef75f al(h,g(26)) p(60,130) s(fill,hug:56) ext(400,) f[] "Frame 10"
+          3c8f1beb488b53ac fr p(0,0) s(110,56) f[(146e4f82396864b1,#7C4DEB)] rd(16) "Frame 11"
+          2eb9357a87f53693 fr p(136,0) s(258,56) f[(a9ee84733cb6cfaa,#EF6A2E)] rd(16) "Frame 12"
+        0eedcf1349597d91 al(h,g(26)) p(60,212) s(fill,hug:56) ext(400,) f[] "Frame 13"
+          fe3102b40537e85f fr p(0,0) s(230,56) f[(cb99278593228e15,#14A38B)] rd(16) "Frame 14"
+          efbea29fb374bbad fr p(256,0) s(138,56) f[(a2ad689cec660540,#E5486B)] rd(16) "Frame 15"
+bp:end

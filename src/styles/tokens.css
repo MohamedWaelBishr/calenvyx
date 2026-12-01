@@ -1,0 +1,127 @@
+/* Calenvyx design tokens — source: Exports/screens/DESIGN_SPEC.md + Screens/08 (dark).
+   Theme is applied as <html data-theme="light|dark"> by the store (resolves "system"). */
+:root,
+:root[data-theme="light"] {
+  --font: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+
+  --accent: #0b8f6a;
+  --accent-hover: #0a7f5e;
+  --accent-tint: #e4efea;
+  --accent-wash: #f7fbf9;
+  --on-accent: #ffffff;
+  --accent-shadow: 0 1px 2px rgba(11, 143, 106, 0.3), 0 4px 12px rgba(11, 143, 106, 0.18);
+
+  --text-primary: #1c211e;
+  --text-body: #2b302c;
+  --text-secondary: #5c6259;
+  --text-muted: #8a8f87;
+  --text-faint: #b3b8af;
+
+  --surface: #ffffff;           /* window / main */
+  --sidebar: #f3f4f1;
+  --surface-subtle: #f1f3ef;    /* search field, chips */
+  --surface-sunken: #eef0ec;    /* segmented bg */
+  --surface-raised: #ffffff;    /* popovers, sheets, selected segment */
+  --surface-hover: #e9ebe6;
+  --surface-weekend: #fafbf9;
+  --today-col: #f7fbf9;
+  --current-week: #e4efea;
+
+  --border: #e4e6e1;
+  --border-sidebar: #e2e4df;
+  --border-strong: #dadde1;
+  --border-control: #daddd6;
+  --grid-line: #eef0ec;
+
+  --now: #e5484d;
+  --danger: #e5484d;
+  --danger-tint: #fdecec;
+  --warning: #e39b0e;
+  --warning-tint: #fef3e2;
+  --warning-text: #8a5a00;
+  --success: #22a04b;
+  --success-tint: #dff5e5;
+
+  /* Pre-mixed alpha variants (instead of color-mix(), which needs WebKit 16.2+; macOS 12 ships 15). */
+  --accent-a22: rgba(11, 143, 106, 0.22);
+  --accent-a25: rgba(11, 143, 106, 0.25);
+  --accent-a45: rgba(11, 143, 106, 0.45);
+  --danger-a45: rgba(229, 72, 77, 0.45);
+  --text-muted-a35: rgba(138, 143, 135, 0.35);
+
+  --scrim: rgba(20, 24, 22, 0.32);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-pop: 0 1px 3px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.14);
+  --shadow-sheet: 0 2px 6px rgba(0, 0, 0, 0.08), 0 24px 64px rgba(0, 0, 0, 0.22);
+
+  --traffic-red: #ff5f57;
+  --traffic-yellow: #febc2e;
+  --traffic-green: #28c840;
+
+  --r-window: 12px;
+  --r-control: 7px;
+  --r-button: 9px;
+  --r-event: 6px;
+  --r-chip: 5px;
+  --r-pop: 12px;
+
+  --sidebar-w: 264px;
+  --toolbar-h: 56px;
+  --gutter-w: 56px;
+  --hour-px: 56px;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --accent: #1db386;
+  --accent-hover: #22c493;
+  --accent-tint: #1f2b26;
+  --accent-wash: #18221e;
+  --on-accent: #ffffff;
+  --accent-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(29, 179, 134, 0.22);
+
+  --text-primary: #eceeea;
+  --text-body: #d3d6d0;
+  --text-secondary: #a2a79e;
+  --text-muted: #70766e;
+  --text-faint: #4e534c;
+
+  --surface: #161818;
+  --sidebar: #1d201f;
+  --surface-subtle: #252928;
+  --surface-sunken: #252928;
+  --surface-raised: #232726;
+  --surface-hover: #2a2e2c;
+  --surface-weekend: #181b1a;
+  --today-col: #18221e;
+  --current-week: #1f2b26;
+
+  --border: #2a2e2c;
+  --border-sidebar: #2a2e2c;
+  --border-strong: #343937;
+  --border-control: #343937;
+  --grid-line: #232725;
+
+  --now: #f2555a;
+  --danger: #f2555a;
+  --danger-tint: #3a1f22;
+  --warning: #f0b23a;
+  --warning-tint: #3a2f17;
+  --warning-text: #f6d58e;
+  --success: #3cc46a;
+  --success-tint: #1a3323;
+
+  --accent-a22: rgba(29, 179, 134, 0.22);
+  --accent-a25: rgba(29, 179, 134, 0.25);
+  --accent-a45: rgba(29, 179, 134, 0.45);
+  --danger-a45: rgba(242, 85, 90, 0.45);
+  --text-muted-a35: rgba(112, 118, 110, 0.35);
+
+  --scrim: rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 1px 3px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-sheet: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 64px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}

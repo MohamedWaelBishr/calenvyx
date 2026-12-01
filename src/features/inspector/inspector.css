@@ -1,0 +1,87 @@
+/* Event details (inspector panel + popover). Prefix: insp- */
+.insp-host { height: 100%; width: 100%; display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+
+.insp { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.insp__scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 24px; }
+.insp--popover .insp__scroll { padding: 14px 16px 16px; gap: 13px; }
+
+.insp__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -4px; }
+.insp__actions { display: flex; gap: 1px; flex: none; margin-right: -4px; }
+.insp__actions .ui-icon-btn { width: 27px; }
+.insp-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px; background: var(--surface-subtle);
+  font-size: 11.5px; min-width: 0; max-width: 100%; white-space: nowrap; }
+.insp-chip__dot { width: 8px; height: 8px; border-radius: 4px; flex: none; }
+.insp-chip__name { font-weight: 600; color: var(--text-body); flex: none; }
+.insp-chip__acct { font-weight: 500; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.insp-chip__lock { color: var(--text-muted); flex: none; }
+
+.insp__title { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.22; color: var(--text-primary);
+  user-select: text; -webkit-user-select: text; overflow-wrap: anywhere; }
+.insp--popover .insp__title { font-size: 18px; letter-spacing: -0.3px; }
+.insp__title--declined { text-decoration: line-through; text-decoration-color: var(--text-muted); color: var(--text-secondary); }
+
+.insp-conflict { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--warning-tint); color: var(--warning-text); }
+.insp-conflict__icon { color: var(--warning); flex: none; margin-top: 1px; }
+.insp-conflict__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.insp-conflict__title { font-size: 12.5px; font-weight: 600; }
+.insp-conflict__more { font-weight: 500; opacity: .85; }
+.insp-conflict__line { font-size: 11.5px; font-weight: 500; opacity: .85; overflow-wrap: anywhere; }
+
+.insp__rows { display: flex; flex-direction: column; gap: 14px; }
+.insp--popover .insp__rows { gap: 11px; }
+.insp-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.insp-row--start { align-items: flex-start; }
+.insp-row__icon { width: 20px; height: 20px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+.insp-row--meet .insp-row__icon { height: 30px; }
+.insp-row__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.insp-row--meet .insp-row__body { gap: 6px; }
+.insp-text { font-size: 13px; font-weight: 500; color: var(--text-body); user-select: text; -webkit-user-select: text; }
+.insp-text--strong { font-weight: 600; }
+.insp-muted { font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+.insp-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.insp-meet { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 7px;
+  background: var(--accent-tint); color: var(--accent); font-size: 12.5px; font-weight: 600; transition: background .12s; }
+.insp-meet:hover { background: color-mix(in srgb, var(--accent) 18%, var(--accent-tint)); }
+.insp-loc { text-align: left; font-size: 13px; font-weight: 500; color: var(--text-body); border-radius: 4px; overflow-wrap: anywhere; }
+.insp-loc:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+.insp__sep { height: 1px; background: var(--grid-line); flex: none; }
+
+.insp-guests__head { display: flex; flex-direction: column; gap: 2px; }
+.insp-guests { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.insp-guest { display: flex; align-items: center; gap: 9px; height: 30px; min-width: 0; }
+.insp-guest__avatar { width: 24px; height: 24px; border-radius: 12px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 9.5px; font-weight: 700; letter-spacing: .2px; }
+.insp-guest__name { font-size: 12.5px; font-weight: 500; color: var(--text-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.insp-guest__you { color: var(--text-body); }
+.insp-guest__opt { font-size: 11px; color: var(--text-muted); flex: none; }
+.insp-guest .ui-badge { flex: none; font-size: 10.5px; padding: 2px 6px; border-radius: 4px; }
+.insp-guest__status { margin-left: auto; display: inline-flex; flex: none; }
+.insp-textbtn { align-self: flex-start; height: 24px; font-size: 12px; font-weight: 600; color: var(--accent); border-radius: 4px; }
+.insp-textbtn:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.insp-desc { font-size: 12.5px; font-weight: 400; line-height: 19px; color: var(--text-body); white-space: pre-wrap; overflow-wrap: anywhere;
+  user-select: text; -webkit-user-select: text; }
+.insp-link { color: var(--accent); text-decoration: none; cursor: pointer; }
+.insp-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.insp-rsvp { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; padding: 0 24px;
+  border-top: 1px solid var(--border); background: var(--surface-raised); }
+.insp--popover .insp-rsvp { height: 54px; padding: 0 16px; }
+.insp-rsvp__label { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.insp-rsvp__q { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.insp-rsvp__label .insp-muted { font-size: 11px; }
+.insp-rsvp .ui-seg { flex: none; }
+.insp-rsvp__opt { display: inline-flex; align-items: center; gap: 5px; }
+.insp--popover .insp-rsvp .ui-seg__item { padding: 5px 11px; }
+
+.insp-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px;
+  color: var(--text-muted); font-size: 12.5px; font-weight: 500; text-align: center; }
+.insp-empty__icon { color: var(--text-faint); }
+
+.insp-popover { width: 360px; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; animation: ui-pop .14s ease-out; }
+
+/* dark popover: raised surface ≈ subtle fill → lift the chip and hairlines */
+:root[data-theme="dark"] .insp--popover .insp-chip { background: var(--surface-hover); }
+:root[data-theme="dark"] .insp--popover .insp__sep { background: var(--border); }

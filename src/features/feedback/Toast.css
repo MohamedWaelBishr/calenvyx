@@ -1,0 +1,10 @@
+/* Toast — builds on .ui-toast from the UI kit. */
+.fb-toast { cursor: default; user-select: none; line-height: 1.35; }
+.fb-toast__icon { flex: none; color: #3cc46a; }
+.fb-toast__icon--error { color: #ff8a8d; }
+.fb-toast__msg { min-width: 0; }
+.fb-toast__close { flex: none; opacity: 0.45; margin-left: 2px; transition: opacity .12s; }
+.fb-toast:hover .fb-toast__close { opacity: 0.9; }
+:root:not([data-theme="dark"]) .fb-toast:not(.ui-toast--error) { background: var(--text-primary); }
+:root[data-theme="dark"] .fb-toast { background: var(--surface-hover); border: 1px solid var(--border-strong); color: var(--text-primary); }
+:root[data-theme="dark"] .ui-toast--error.fb-toast { background: #4a1d1f; border-color: #6a2a2d; }

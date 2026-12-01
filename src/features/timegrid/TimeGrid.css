@@ -1,0 +1,123 @@
+/* Time grid (Week / Day). Prefix: tg- */
+.tg { display: flex; flex-direction: column; min-height: 0; min-width: 0; flex: 1; background: var(--surface); position: relative; }
+
+/* ---------- header ---------- */
+.tg-head { flex: none; background: var(--surface); position: relative; z-index: 3; }
+.tg-head__row { display: grid; height: 64px; }
+.tg-head__tz { display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 8px 6px 0; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.tg-dh { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
+.tg-dh__wd { font-size: 11px; font-weight: 600; letter-spacing: .6px; color: var(--text-muted); line-height: 13px; }
+.tg-dh__num { width: 34px; height: 34px; border-radius: 17px; display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums; transition: background .12s; }
+.tg-dh__num:hover { background: var(--surface-subtle); }
+.tg-dh--weekend .tg-dh__num { color: var(--text-secondary); }
+.tg-dh--today .tg-dh__wd { color: var(--accent); }
+.tg-dh--today .tg-dh__num { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.tg-dh--today .tg-dh__num:hover { background: var(--accent-hover); }
+
+/* ---------- all-day row ---------- */
+.tg-allday { display: grid; border-bottom: 1px solid var(--border); box-sizing: content-box; max-height: 40vh; }
+.tg--day .tg-head { border-bottom: 1px solid var(--border); }
+.tg--day .tg-allday { border-top: 1px solid var(--border); border-bottom: 0; }
+.tg-allday__label { position: relative; text-align: right; padding: 9px 10px 0 0; font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+.tg-allday__toggle { display: block; margin: 3px 0 0 auto; font-size: 10px; font-weight: 600; color: var(--accent); }
+.tg-allday__toggle:hover { text-decoration: underline; }
+.tg-allday__lane { position: relative; min-width: 0; overflow-y: auto; overflow-x: hidden; }
+.tg-allday__today { position: absolute; top: 0; bottom: 0; background: var(--today-col); pointer-events: none; }
+.tg-adbar { position: absolute; height: 22px; display: flex; align-items: center; padding: 0 8px; border-radius: 5px; background: var(--ev-bar);
+  color: #fff; font-size: 11.5px; font-weight: 600; text-align: left; min-width: 0; overflow: hidden; transition: filter .12s, box-shadow .12s; }
+.tg-adbar:hover { filter: brightness(1.05); }
+.tg-adbar__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tg-adbar--declined { opacity: .5; }
+.tg-adbar--declined .tg-adbar__title { text-decoration: line-through; }
+.tg-adbar--tentative { background: var(--ev-bg); color: var(--ev-text); border: 1px dashed var(--ev-bar); }
+.tg-adbar--active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ev-bar); }
+.tg-adbar--clip-s { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.tg-adbar--clip-e { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.tg-adbar--ghost { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); border: 1.5px dashed var(--accent); pointer-events: none; }
+.tg-allday__more { position: absolute; height: 20px; padding: 0 8px; border-radius: 5px; font-size: 11px; font-weight: 600; color: var(--text-secondary); text-align: left; }
+.tg-allday__more:hover { background: var(--surface-subtle); color: var(--text-primary); }
+
+/* ---------- body ---------- */
+.tg-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; position: relative; overscroll-behavior: contain; }
+/* sticky cap that hides the half-clipped hour label at the top edge of the gutter */
+.tg-cap { position: sticky; top: 0; height: 0; z-index: 5; pointer-events: none; }
+.tg-cap span { position: absolute; left: 0; top: 0; width: calc(var(--gutter-w) - 1px); height: 7px; background: var(--surface); }
+.tg-canvas { position: relative; display: flex; }
+.tg-gutter { position: relative; flex: none; width: var(--gutter-w); }
+.tg-hour { position: absolute; left: 0; width: calc(var(--gutter-w) - 10px); text-align: right; font-size: 10.5px; font-weight: 500; color: var(--text-muted);
+  line-height: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity .15s; }
+.tg-now-pill { position: absolute; left: 4px; width: 44px; height: 16px; border-radius: 4px; background: var(--now); color: #fff;
+  font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums; z-index: 2; }
+
+.tg-cols { position: relative; flex: 1; min-width: 0; display: grid; height: 100%; }
+.tg-line { position: absolute; left: 0; right: 0; height: 1px; background: var(--grid-line); pointer-events: none; }
+.tg-col { position: relative; height: 100%; border-left: 1px solid var(--grid-line); min-width: 0; }
+.tg-col--today { background: var(--today-col); }
+.tg-now { position: absolute; height: 2px; background: var(--now); pointer-events: none; z-index: 4; }
+.tg-now__dot { position: absolute; left: -4px; top: -3.5px; width: 9px; height: 9px; border-radius: 5px; background: var(--now); }
+
+/* ---------- event blocks ---------- */
+.tg-ev { position: absolute; z-index: 1; display: flex; border-radius: var(--r-event); background: var(--ev-bg); color: var(--ev-text); overflow: hidden;
+  transition: box-shadow .12s, opacity .12s; }
+.tg-ev::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--ev-bar); }
+.tg-ev:hover { z-index: 2; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .08); }
+:root[data-theme="dark"] .tg-ev:hover { box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 8px rgba(0, 0, 0, .35); }
+.tg-ev__body { display: flex; flex-direction: column; min-width: 0; width: 100%; padding: 4px 7px 4px 10px; }
+.tg-ev--day .tg-ev__body { padding: 5px 9px 5px 12px; }
+.tg-ev__title { font-size: 12px; font-weight: 600; line-height: 15px; overflow: hidden; overflow-wrap: break-word; }
+.tg-ev--day .tg-ev__title { font-size: 12.5px; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
+.tg-ev__time { font-size: 11px; line-height: 14px; opacity: .72; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.tg-ev--short .tg-ev__body { padding-top: 0; padding-bottom: 0; justify-content: center; }
+.tg-ev__line { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
+.tg-ev--day .tg-ev__line { gap: 8px; }
+.tg-ev__line .tg-ev__title { font-size: 11.5px; flex: 0 1 auto; text-overflow: ellipsis; white-space: nowrap; }
+.tg-ev--day .tg-ev__line .tg-ev__title { font-size: 12px; }
+.tg-ev__line .tg-ev__time { margin-top: 0; opacity: .7; flex: none; }
+
+.tg-ev--declined { opacity: .5; }
+.tg-ev--declined .tg-ev__title { text-decoration: line-through; }
+.tg-ev--tentative { background: color-mix(in srgb, var(--ev-bg) 55%, var(--surface)); box-shadow: inset 0 0 0 0 transparent; }
+.tg-ev--tentative::after { content: ""; position: absolute; inset: 0; border: 1px dashed var(--ev-bar); border-radius: inherit; pointer-events: none; }
+.tg-ev--cont-top { border-top-left-radius: 0; border-top-right-radius: 0; }
+.tg-ev--cont-bottom { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.tg-ev--active { z-index: 3; box-shadow: 0 0 0 1.5px var(--ev-bar), 0 4px 12px rgba(0, 0, 0, .1); }
+
+/* selected (Day view): solid fill + white text + inner ring */
+.tg-ev--solid { z-index: 3; background: var(--ev-bar); color: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--ev-bar) 32%, transparent); }
+.tg-ev--solid::before { display: none; }
+.tg-ev--solid::after { content: ""; position: absolute; inset: 2px; border: 2px solid #fff; border-radius: 5px; pointer-events: none; }
+:root[data-theme="dark"] .tg-ev--solid::after { border-color: rgba(255, 255, 255, .9); }
+.tg-ev--solid .tg-ev__body { padding-left: 10px; padding-top: 6px; }
+.tg-ev--solid .tg-ev__time { opacity: .86; font-weight: 500; }
+.tg-ev__grip { position: absolute; left: 50%; bottom: 6px; width: 18px; height: 3px; margin-left: -9px; border-radius: 2px; background: rgba(255, 255, 255, .6); pointer-events: none; }
+
+.tg-ev__resize { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; cursor: ns-resize; z-index: 1; }
+.tg-ev--dragging { z-index: 5; opacity: .92; box-shadow: 0 6px 18px rgba(0, 0, 0, .16); }
+.tg--dragging, .tg--dragging * { cursor: grabbing !important; }
+
+/* ghost (drag-to-create / composer draft) */
+.tg-ghost { position: absolute; z-index: 4; border-radius: var(--r-event); background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  border: 1.5px dashed var(--accent); color: var(--accent); padding: 3px 7px; display: flex; flex-direction: column; overflow: hidden; pointer-events: none;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 18%, transparent); }
+.tg-ghost__title { font-size: 12px; font-weight: 600; line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tg-ghost__time { font-size: 11px; line-height: 14px; margin-top: 1px; opacity: .85; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tg-ghost--short { flex-direction: row; align-items: center; gap: 6px; padding-top: 0; padding-bottom: 0; }
+.tg-ghost--short .tg-ghost__time { margin-top: 0; }
+
+/* ---------- Day view chrome ---------- */
+.tg-dayhead { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 4px; min-width: 0; }
+.tg-dayhead__num { width: 34px; height: 34px; border-radius: 17px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600;
+  color: var(--text-primary); border: 1px solid var(--border-control); font-variant-numeric: tabular-nums; }
+.tg-dayhead--today .tg-dayhead__num { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.tg-dayhead__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tg-dayhead__wd { font-size: 11px; font-weight: 600; letter-spacing: .6px; color: var(--text-secondary); line-height: 13px; }
+.tg-dayhead--today .tg-dayhead__wd { color: var(--accent); }
+.tg-dayhead__sum { font-size: 11.5px; font-weight: 500; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tg-dayview { display: flex; flex: 1; min-height: 0; min-width: 0; container-type: inline-size; }
+.tg-dayview__inspector { width: 380px; flex: none; border-left: 1px solid var(--border); background: var(--surface); min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+@container (max-width: 860px) {
+  .tg-dayview__inspector { width: 320px; }
+}

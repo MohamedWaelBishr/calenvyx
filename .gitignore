@@ -1,0 +1,19 @@
+# dependencies / build output
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.tsbuildinfo
+
+# secrets — never commit (copy .env.example → .env)
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+
+# local tool state
+.brilliant/
+Styles/.gen/
+.DS_Store

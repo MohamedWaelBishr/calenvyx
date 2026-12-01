@@ -1,0 +1,58 @@
+/* Toolbar. Prefix: tb- */
+.tb { container: tb / inline-size; flex: none; height: var(--toolbar-h); display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 0 20px; border-bottom: 1px solid var(--border); background: var(--surface); min-width: 0; }
+.tb__group { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.tb__group { flex: 0 1 auto; }
+.tb__group--right { flex: 0 1 auto; justify-content: flex-end; }
+.tb__group > * { flex-shrink: 0; }
+.tb__group > .tb-title { flex-shrink: 1; }
+.tb__group > .tb-search { flex: 0 1 200px; min-width: 120px; }
+.tb__lead { display: flex; align-items: center; gap: 12px; margin-left: -2px; padding-right: 4px; }
+.tb__nav { display: flex; gap: 2px; }
+.tb-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tb-title__muted { color: var(--text-faint); font-weight: 600; }
+.tb-chip { flex: none; font-size: 12px; font-weight: 600; color: var(--text-muted); padding: 3px 8px; background: var(--surface-subtle); border-radius: var(--r-chip); white-space: nowrap; }
+
+.tb-sync { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; border-radius: 6px; font-size: 11.5px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+.tb-sync:hover:not([disabled]) { background: var(--surface-subtle); color: var(--text-primary); }
+.tb-sync[disabled] { cursor: default; }
+.tb-sync--warn { color: var(--warning-text); }
+.tb-sync--warn svg { color: var(--warning); }
+
+.tb-search { display: flex; align-items: center; gap: 8px; width: 200px; box-sizing: border-box; height: 30px; padding: 0 8px 0 10px; border-radius: var(--r-control); background: var(--surface-subtle);
+  border: 1px solid transparent; transition: border-color .12s, box-shadow .12s, background .12s; cursor: text; }
+.tb-search--focus { background: var(--surface-raised); border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.tb-search__icon { color: var(--text-muted); flex: none; }
+.tb-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 12.5px; color: var(--text-primary); padding: 0; }
+.tb-search input::placeholder { color: var(--text-muted); }
+.tb-search input:focus-visible { outline: none; }
+.tb-search__kbd { font-size: 11px; color: var(--text-faint); flex: none; }
+.tb-search__clear { width: 16px; height: 16px; border-radius: 8px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--text-faint); color: var(--surface); }
+.tb-search__clear:hover { background: var(--text-muted); }
+
+.tb-avatars { display: flex; align-items: center; padding: 2px; border-radius: 16px; }
+.tb-avatars:hover .ui-avatar { filter: brightness(1.06); }
+.tb-avatars__item { position: relative; display: inline-flex; }
+.tb-avatars__item + .tb-avatars__item { margin-left: 2px; }
+.tb-avatars__item .ui-avatar { font-size: 11px !important; }
+.tb-avatars__dot { position: absolute; right: -1px; top: -1px; width: 9px; height: 9px; border-radius: 5px; background: var(--warning); box-shadow: 0 0 0 2px var(--surface); }
+.tb-avatars__more { margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+
+.tb-title__short { display: none; }
+@container tb (max-width: 1120px) {
+  .tb-sync__label { display: none; }
+}
+@container tb (max-width: 1060px) {
+  .tb-chip { display: none; }
+  .tb-title__long { display: none; }
+  .tb-title__short { display: inline; }
+}
+@container tb (max-width: 900px) {
+  .tb-avatars { display: none; }
+}
+@container tb (max-width: 820px) {
+  .tb__group > .tb-search { flex: none; width: 32px; min-width: 32px; padding: 0 8px; transition: width .15s; }
+  .tb__group > .tb-search:focus-within, .tb__group > .tb-search.tb-search--filled { width: 150px; }
+  .tb-search__kbd { display: none; }
+}
+:root[data-theme="dark"] .tb-title__muted { color: var(--text-muted); }

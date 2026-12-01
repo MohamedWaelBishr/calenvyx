@@ -1,0 +1,5 @@
+/* App shell. Prefix: sh- */
+.sh { display: flex; height: 100%; width: 100%; background: var(--surface); overflow: hidden; }
+.sh__main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
+.sh__view { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.sh__view > * { flex: 1; min-height: 0; }
