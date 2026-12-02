@@ -17,3 +17,6 @@ src-tauri/gen/
 .brilliant/
 Styles/.gen/
 .DS_Store
+
+# icon explorations (large, local only)
+Brand/icon-concepts/
